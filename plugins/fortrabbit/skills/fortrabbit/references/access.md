@@ -5,7 +5,7 @@ Three ways in, each with its own sign-in. None of them needs a credential in the
 | Route | For | Sign-in |
 |---|---|---|
 | MCP server `https://mcp.fortrabbit.com/mcp` | Agents: read, provision, env vars, deploy, restart, domains, jobs, backups, logs and metrics | OAuth in the browser, the client stores it |
-| `frbit` CLI | Deletes, database, files, PHP version, CI, everything MCP lacks | `frbit auth login` (`--signup` when the person has no account), token in the system keychain |
+| `frbit` CLI | Deletes, database, files, PHP version, CI, everything MCP lacks | `frbit auth login`, token in the system keychain |
 | REST API `https://api.fortrabbit.com/v1` | Own scripts and integrations | `Authorization: Bearer frbit-at-…` |
 
 ## MCP
@@ -24,14 +24,13 @@ Clients without OAuth can send a Public API token as `Authorization: Bearer` hea
 
 ```shell
 brew install fortrabbit/tap/frbit      # or: npm install --global @fortrabbit/cli
-frbit auth login --json                # browser sign-in
-frbit auth login --signup --json       # the person said they have no account
+frbit auth login --json                # browser sign-in, also creates an account
 frbit auth status --json
 ```
 
 ### Sign in from an agent
 
-Account state decides the command. Account unknown or existing: `frbit auth login --json` (the login page offers sign-up too). Only when the person said they have no account: `frbit auth login --signup --json`. Add `--name "<name>"` only with a name the person gave in the chat or that `git config user.name` returns; never invent a name and never pass the e-mail address.
+One command for every person: `frbit auth login --json`. The sign-in page also creates accounts. Add `--name "<name>"` only with a name the person gave in the chat or that `git config user.name` returns; never invent a name and never pass the e-mail address.
 
 Shell tools often time out after about two minutes, and the person has up to 15 minutes. Run `frbit auth login --json` in the background (or with a long timeout):
 
