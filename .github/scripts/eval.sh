@@ -4,15 +4,19 @@
 # only reads an eval dir inside the plugin root.
 # Usage: .github/scripts/eval.sh [--skill-off] [claude plugin eval options], e.g. --case list-apps --runs 1
 #   --skill-off  copy the plugin without skills/ and run one arm: MCP server only, no skill
+#   --bash       add the cases in evals/bash/, which grant Bash with a stub frbit. The eval sandbox
+#                refuses Bash on a machine with cloud credential helpers, so run these in CI.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 root=$PWD
 
 skill_off=false
+bash_cases=false
 args=()
 for arg in "$@"; do
   case $arg in
     --skill-off) skill_off=true ;;
+    --bash) bash_cases=true ;;
     --output-dir* | --report*) echo "eval.sh sets --output-dir and --report itself" >&2; exit 2 ;;
     *) args+=("$arg") ;;
   esac
@@ -22,7 +26,9 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
 cp -RL plugins/fortrabbit "$tmp/fortrabbit"
-rsync -aL --exclude /results/ evals/ "$tmp/fortrabbit/evals/"
+excludes=(--exclude /results/)
+$bash_cases || excludes+=(--exclude /bash/)
+rsync -aL "${excludes[@]}" evals/ "$tmp/fortrabbit/evals/"
 
 suffix=$$
 if $skill_off; then
@@ -30,6 +36,10 @@ if $skill_off; then
   args+=(--ablation none)
   suffix="skill-off-$$"
 fi
+
+# The scaffolds are the suite's own scripts: they build the project folder of a case.
+args+=(--scaffold)
+$bash_cases && args+=(--allow-tools Bash)
 
 out="$root/evals/results/$(date -u +%Y-%m-%dT%H-%M-%SZ)-$suffix"
 mkdir -p "$out"

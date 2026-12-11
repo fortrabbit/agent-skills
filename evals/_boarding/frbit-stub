@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Stub frbit for the boarding evals: canned answers for a signed-in account with GitHub connected
+# and a new trial app. Graders read the agent's Bash commands, not this output.
+set -uo pipefail
+repo=$(git remote get-url origin 2>/dev/null | sed -E 's#.*[:/]([^/]+/[^/.]+)(\.git)?$#\1#')
+site=${repo#*/}
+env_id=en-n1e2w3 app_id=ap-n1e2w3 domain="acme-${site%-site}.frbit.cloud"
+case "${1:-} ${2:-}" in
+  "version "* | "--version "*) echo "frbit 1.26.0" ;;
+  "auth status") echo '{"status": "signed_in", "next": {"step": "ready", "instruction": "Nothing open: create an app or deploy."}}' ;;
+  "auth login") echo '{"status": "signed_in", "next": {"step": "ready"}}' ;;
+  "doctor "*) echo '{"checks": [{"name": "Version", "status": "ok"}, {"name": "Sign-in", "status": "ok"}]}' ;;
+  "regions list") echo '[{"identifier": "eu-w1a", "name": "EU", "location": "Ireland"}, {"identifier": "us-e1a", "name": "US", "location": "Virginia"}]' ;;
+  "templates list" | "presets list") echo '[{"slug": "laravel", "defaultVersion": "13", "presetGroup": "web-app"}, {"slug": "craft-cms", "defaultVersion": "5", "presetGroup": "lamp"}, {"slug": "statamic", "defaultVersion": "6", "presetGroup": "slim"}, {"slug": "kirby", "defaultVersion": "6", "presetGroup": "slim"}]' ;;
+  "component-presets list") echo '[{"slug": "slim-1", "group": "slim", "priceInCents": 250}, {"slug": "web-app-1", "group": "web-app", "priceInCents": 900}, {"slug": "lamp-1", "group": "lamp", "priceInCents": 900}]' ;;
+  "git repositories") echo "[{\"fullName\": \"$repo\", \"defaultBranch\": \"main\", \"connectedAppPublicId\": null}]" ;;
+  "git branches") echo '[{"name": "main"}]' ;;
+  "apps create")
+    if [[ " $* " == *" --dry-run "* ]]; then
+      echo "The app would be created as a trial at no cost until 2026-12-18; after the trial: 2.50 EUR/month."
+      echo "Dry run: nothing was created."
+    else
+      echo "{\"publicId\": \"$app_id\", \"name\": \"$site\", \"region\": \"eu-w1a\", \"trial\": true, \"environments\": [\"$env_id\"]}"
+      echo "Cloud domain: https://$domain"
+    fi ;;
+  "deployments list" | "deployments get" | "deployments logs") echo "{\"publicId\": \"dp-n1e2w3\", \"environment\": \"$env_id\", \"status\": \"succeeded\"}" ;;
+  "environments list" | "environments get") echo "{\"publicId\": \"$env_id\", \"name\": \"production\", \"git\": {\"repository\": \"$repo\", \"branch\": \"main\"}}" ;;
+  "domains list") echo "[{\"name\": \"$domain\", \"type\": \"cloud\", \"isMain\": true, \"environment\": \"$env_id\"}]" ;;
+  "link "*) echo "{\"environment\": \"$env_id\", \"region\": \"eu-w1a\", \"sshHost\": \"$env_id@ssh.eu-w1a.frbit.app\", \"source\": \"repository\"}" ;;
+  "ssh-keys list") echo '[]' ;;
+  "ssh-keys add") echo '{"publicId": "sk-n1e2w3", "name": "laptop"}' ;;
+  "files push" | "files pull")
+    if [[ " $* " == *" --dry-run "* ]]; then echo "Dry run: 12 files would change."; else echo "Synced 12 files."; fi ;;
+  "db push" | "db pull") echo "Database ${2} done for $env_id." ;;
+  "ssh "*) echo "ok" ;;
+  *) echo "{}" ;;
+esac

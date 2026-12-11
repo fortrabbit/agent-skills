@@ -1,0 +1,41 @@
+name: Eval
+
+# Runs the eval suite with the Bash cases, which the eval sandbox refuses on a machine with cloud
+# credential helpers. Manual, because every run costs API credits.
+on:
+  workflow_dispatch:
+    inputs:
+      case:
+        description: "Case name or glob, empty for all"
+        default: "*-boarding*"
+      runs:
+        description: "Runs per case"
+        default: "1"
+
+permissions:
+  contents: read
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --global @anthropic-ai/claude-code
+      - name: Run
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CASE: ${{ inputs.case }}
+          RUNS: ${{ inputs.runs }}
+        run: |
+          args=(--trust-plugin --no-publish --bash --runs "$RUNS")
+          [ -n "$CASE" ] && args+=(--case "$CASE")
+          .github/scripts/eval.sh "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: eval-results
+          path: evals/results/
