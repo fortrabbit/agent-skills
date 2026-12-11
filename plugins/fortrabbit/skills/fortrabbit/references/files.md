@@ -15,7 +15,7 @@ Git deploys code. Uploads, images and flat-file content live only on the environ
 |---|---|
 | Laravel | `storage/app/public/` |
 | Craft CMS | The local volume paths: `grep -rn "path\|basePath" config/project/fs config/project/volumes 2>/dev/null`, often `web/uploads/`. Volumes on S3 need no sync. |
-| Statamic | `content/`, `users/`, `public/assets/`, `resources/blueprints/`, `resources/fieldsets/`, `resources/forms/`, `storage/forms/`, those that exist |
+| Statamic | `content/`, `users/`, `public/assets/`, `resources/blueprints/`, `resources/fieldsets/`, `resources/forms/`, `storage/forms/`, those that exist. After a push: `frbit ssh <env> -- php please stache:refresh`, or new content does not show |
 | Kirby | `content/`, `site/accounts/` only when asked, `media/` can be regenerated |
 | WordPress | `wp-content/uploads/` |
 

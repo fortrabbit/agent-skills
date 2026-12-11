@@ -1,0 +1,1 @@
+{"publicId": "ap-n1e2w3", "name": "craft-site", "region": "eu-w1a", "trial": true, "environments": [{"publicId": "en-n1e2w3", "name": "production"}], "deployment": {"publicId": "dp-n1e2w3", "status": "pending"}}

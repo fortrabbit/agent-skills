@@ -20,7 +20,7 @@ git init && git add -A && git commit -m "Initial commit"
 gh repo create <name> --private --source=. --remote=origin --push
 ```
 
-Check `.gitignore` first: `.env`, `vendor/`, `node_modules/` and upload folders stay out of git.
+Check `.gitignore` first: `.env`, `vendor/`, `node_modules/` and upload folders stay out of git. Statamic and Kirby: the template excludes the content folders from deployments ([software.md](software.md)), so content committed to git never reaches the environment. Add those folders to `.gitignore` and sync them with [files.md](files.md), or, when the person wants content in git, remove the folders from the exclude patterns after a yes.
 
 Without `gh`, or when the person prefers the browser: they create an empty repo at `https://github.com/new` (no README, no license, so the first push does not conflict) and give you its `owner/repo`. Then:
 

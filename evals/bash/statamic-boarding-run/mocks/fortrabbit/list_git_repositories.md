@@ -1,0 +1,1 @@
+{"repositories": [{"owner": "acme", "name": "statamic-site", "fullName": "acme/statamic-site", "defaultBranch": "main", "private": true, "connectedAppPublicId": null}, {"owner": "acme", "name": "shop", "fullName": "acme/shop", "defaultBranch": "main", "private": true, "connectedAppPublicId": "ap-a1b2c3"}]}

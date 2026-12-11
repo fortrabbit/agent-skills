@@ -1,0 +1,1 @@
+{"repositories": [{"owner": "acme", "name": "craft-site", "fullName": "acme/craft-site", "defaultBranch": "main", "private": true, "connectedAppPublicId": null}, {"owner": "acme", "name": "shop", "fullName": "acme/shop", "defaultBranch": "main", "private": true, "connectedAppPublicId": "ap-a1b2c3"}]}
