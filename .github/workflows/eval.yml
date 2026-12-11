@@ -25,6 +25,10 @@ jobs:
         with:
           node-version: 24
       - run: npm install --global @anthropic-ai/claude-code
+      # The eval sandbox confines Bash with bubblewrap, which Ubuntu 24.04 blocks by default.
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q bubblewrap socat
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Run
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

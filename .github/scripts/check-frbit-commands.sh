@@ -34,7 +34,6 @@ walk() {
   [ -n "$subs" ] || return 0
   printf '%s\n' "$canonical" >>"$groups"
   for sub in $subs; do
-    if [ "$sub" = help ] || [ "$sub" = completion ]; then continue; fi
     child="${canonical:+$canonical }$sub"
     # shellcheck disable=SC2086
     aliases=$(frbit $child --help 2>/dev/null | awk '/^Aliases:/{getline; print; exit}' | tr ',' ' ')
@@ -83,6 +82,8 @@ while IFS= read -r hit; do
     case $segment in *frbit\ *) ;; *) continue ;; esac
     segment="frbit ${segment#*frbit }"
     segment=${segment%% #*}
+    # A quoted argument is a value, such as the command of a job: its flags are not frbit's.
+    segment=$(sed -E "s/\"[^\"]*\"/value/g; s/'[^']*'/value/g" <<<"$segment")
     read -r -a tokens <<<"$segment"
     canonical="" walking=true resolved=true
     for token in "${tokens[@]:1}"; do
@@ -110,7 +111,7 @@ while IFS= read -r hit; do
               report "$location" "unknown command 'frbit $canonical $token'" "$segment"
               resolved=false
             else
-              # A lowercase word after frbit that is no command is prose, like "frbit and".
+              report "$location" "unknown command 'frbit $token'" "$segment"
               resolved=false
             fi
           else

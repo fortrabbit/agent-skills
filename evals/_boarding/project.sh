@@ -60,9 +60,8 @@ git -c user.name=Ada -c user.email=ada@acme.test commit -q -m "Initial commit"
 git remote add origin "git@github.com:acme/${cms%-cms}-site.git"
 
 # The stub shadows any real frbit: first in PATH for the agent's Bash, through the project settings.
-mkdir -p bin .claude "$HOME/.local/bin"
+mkdir -p bin .claude
 cp "$here/frbit-stub" bin/frbit
-cp "$here/frbit-stub" "$HOME/.local/bin/frbit"
-chmod +x bin/frbit "$HOME/.local/bin/frbit"
-printf '{"env": {"PATH": "%s/bin:%s/.local/bin:/usr/local/bin:/usr/bin:/bin"}}\n' "$PWD" "$HOME" >.claude/settings.json
+chmod +x bin/frbit
+printf '{"env": {"PATH": "%s/bin:/usr/local/bin:/usr/bin:/bin"}}\n' "$PWD" >.claude/settings.json
 printf '/bin\n/.claude\n' >>.git/info/exclude
