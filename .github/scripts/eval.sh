@@ -5,7 +5,8 @@
 # Usage: .github/scripts/eval.sh [--skill-off] [claude plugin eval options], e.g. --case list-apps --runs 1
 #   --skill-off  copy the plugin without skills/ and run one arm: MCP server only, no skill
 #   --bash       add the cases in evals/bash/, which grant Bash with a stub frbit. The eval sandbox
-#                refuses Bash on a machine with cloud credential helpers, so run these in CI.
+#                refuses Bash when an AWS credential_process is set: run with AWS_SHARED_CREDENTIALS_FILE
+#                and AWS_CONFIG_FILE pointed at /dev/null.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 root=$PWD
