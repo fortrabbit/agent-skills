@@ -6,7 +6,7 @@ Contents: [Rules](#rules) · [Tools](#tools) · [Resolving arguments](#resolving
 
 ## Rules
 
-1. Call `get_you` first. `client: true` cannot create environments, `gitAppInstalled: false` cannot deploy from git. Follow `next` (`{step, instruction, url}`) until its step is `ready`. `optional` lists steps (`{step, done, instruction, url}`) that never block `ready`: `install_git_app` before deploying from a repository ([git-github.md](git-github.md#install-the-fortrabbit-github-app)), `add_ssh_key` before SSH or database work.
+1. Call `get_you` first. `client: true` cannot create environments. Deploying from a repo needs the fortrabbit GitHub App on its owner ([git-github.md](git-github.md#install-the-fortrabbit-github-app)). Follow `next` (`{step, instruction, url}`) until its step is `ready`. `optional` lists steps (`{step, done, instruction, url}`) that never block `ready`: `install_git_app` before deploying from a repository ([git-github.md](git-github.md#install-the-fortrabbit-github-app)), `add_ssh_key` before SSH or database work.
 2. Every argument has a `list_*` tool behind it. Public IDs match `^[a-z]{2}-[0-9a-z]{6}$`.
 3. Writes create trial resources or change live ones. Show what you will send, with the monthly price after the trial for creates, and wait for a yes.
 

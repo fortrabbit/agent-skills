@@ -13,8 +13,13 @@ case "${1:-} ${2:-}" in
   "regions list") echo '[{"identifier": "eu-w1a", "name": "EU", "location": "Ireland"}, {"identifier": "us-e1a", "name": "US", "location": "Virginia"}]' ;;
   "templates list" | "presets list") echo '[{"slug": "laravel", "defaultVersion": "13", "presetGroup": "web-app"}, {"slug": "craft-cms", "defaultVersion": "5", "presetGroup": "lamp"}, {"slug": "statamic", "defaultVersion": "6", "presetGroup": "slim"}, {"slug": "kirby", "defaultVersion": "6", "presetGroup": "slim"}]' ;;
   "component-presets list") echo '[{"slug": "slim-1", "group": "slim", "priceInCents": 250}, {"slug": "web-app-1", "group": "web-app", "priceInCents": 900}, {"slug": "lamp-1", "group": "lamp", "priceInCents": 900}]' ;;
-  "git installations") echo '[{"provider": "github", "account": "acme", "user": "ada"}]' ;;
-  "git install") echo "The fortrabbit GitHub App is installed for GitHub user ada on: acme" ;;
+  "git installations")
+    if [[ " $* " == *" --json "* ]]; then
+      echo '[{"provider":"github","account":"acme","user":"ada"}]'
+    else
+      printf 'PROVIDER  INSTALLED ON  GITHUB USER\ngithub    acme          ada\n\nTotal: 1 installation\n'
+    fi ;;
+  "git install") printf 'GitHub user: ada\nThe fortrabbit GitHub App is installed on: acme\n' ;;
   "git repositories") echo "[{\"fullName\": \"$repo\", \"defaultBranch\": \"main\", \"connectedAppPublicId\": null}]" ;;
   "git branches") echo '[{"name": "main"}]' ;;
   "apps create")

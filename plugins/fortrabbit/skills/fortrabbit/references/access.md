@@ -40,7 +40,7 @@ Shell tools often time out after about two minutes, and the person has up to 15 
    - `add_payment_method`: show the person `next.instruction` and `next.url`. It is their step in the browser; never take card or payment details in the chat. Wait, then re-check status.
    - `ready`: carry on.
    After each step run `frbit auth status --json` again. Repeat until `step` is `ready`.
-4. The fortrabbit GitHub App install is optional and never blocks `ready`: `frbit git installations --json` prints an empty list while it is not installed. It is the person's step in the browser, needed to deploy from a repository: [git-github.md](git-github.md#install-the-fortrabbit-github-app).
+4. The fortrabbit GitHub App install is optional and never blocks `ready`. It is the person's step in the browser, needed to deploy from a repository: [git-github.md](git-github.md#install-the-fortrabbit-github-app).
 
 If `frbit` fails with "unknown flag", the installed CLI is too old (`frbit deployments list --environment` needs 1.11.0): upgrade it with `brew upgrade fortrabbit/tap/frbit` or `npm install --global @fortrabbit/cli@latest`, then start again.
 

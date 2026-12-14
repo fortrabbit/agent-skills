@@ -35,6 +35,8 @@ Use the `https://github.com/<owner>/<repo>.git` URL instead when the person has 
 
 Needed once per GitHub account or organization that owns a repo to deploy. Sign-up with GitHub does not install it. While no installation is active, `get_you` lists the optional step `install_git_app`; people usually meet it when they create their first app.
 
+The app is missing for a repo when `get_you` has `gitAppInstalled: false`, or the repo's owner is not in `gitInstallationAccounts`. Installed on the owner but the repo is missing from `list_git_repositories`: the installation covers only selected repos. The person grants the app access to the repo on GitHub, with "Manage on GitHub" on the dashboard's GitHub App tab (`https://dash.fortrabbit.com/you/git-apps`).
+
 The install is the person's step in the browser. Show them the `install_git_app` URL, or run `frbit git install --no-browser` in the background and show the URL it prints: it waits up to 15 minutes for the installation. The dashboard page lets GitHub authorize repository access first when needed, then opens GitHub's install screen, where the person picks the account or organization and the repos. Then call `get_you` (or `frbit git installations --json`) to confirm instead of waiting for "done". A repo of another account or organization needs one more installation there: `frbit git install --add`.
 
 When every installation is suspended, the `install_git_app` instruction asks the person to unsuspend the fortrabbit GitHub App on GitHub, and its URL is the dashboard's GitHub App tab.
