@@ -33,7 +33,7 @@ Use the `https://github.com/<owner>/<repo>.git` URL instead when the person has 
 
 ## Install the fortrabbit GitHub App
 
-Needed once per GitHub account or organization that owns a repo to deploy. Sign-up with GitHub does not install it. While no installation is active, `get_you` lists the optional step `install_git_app`; people usually meet it when they create their first app.
+Needed once per GitHub account or organization that owns a repo to deploy. Sign-up with GitHub does not install it. `get_you` always lists the optional step `install_git_app`; its `done` says whether an installation is active. People usually meet it when they create their first app.
 
 The app is missing for a repo when `get_you` has `gitAppInstalled: false`, or the repo's owner is not in `gitInstallationAccounts`. Installed on the owner but the repo is missing from `list_git_repositories`: the installation covers only selected repos. The person grants the app access to the repo on GitHub, with "Manage on GitHub" on the dashboard's GitHub App tab (`https://dash.fortrabbit.com/you/git-apps`).
 
