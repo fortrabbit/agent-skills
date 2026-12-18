@@ -17,6 +17,7 @@ Then continue here.
 - The site runs on another host already and you did not come from [migrate.md](migrate.md): start there. It sends you back to step 2.
 - `git remote get-url origin` and the current branch. A repo already connected to an app: go back to "Find the environment" in SKILL.md, nothing to create.
 - No GitHub remote yet: offer to create one ([git-github.md](git-github.md)), or deploy by rsync instead ([files.md](files.md)).
+- The fortrabbit GitHub App missing for the repo ([git-github.md](git-github.md#install-the-fortrabbit-github-app)): the person installs it first, the repo tools need it.
 - `detect_repository_stack` on the repo → `softwareTemplateSlug`. Without a repo, detect locally: [software.md](software.md).
 
 ## 2. Create the app

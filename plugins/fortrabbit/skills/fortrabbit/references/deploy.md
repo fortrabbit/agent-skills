@@ -6,7 +6,7 @@ A deployment builds the latest commit of the connected branch, copies it into th
 
 1. Find the environment (SKILL.md) and check its `git` settings: repository and branch.
 2. `git status --porcelain` and `git log origin/<branch>..HEAD`: uncommitted or unpushed work does not deploy. Ask whether to commit and push it.
-3. Not connected to a repo (`git` empty, `gitAccountConnected: false`): [git-github.md](git-github.md), or deploy without git by rsync: [files.md](files.md).
+3. Not connected to a repo (`git` empty), or the fortrabbit GitHub App missing for the repo ([git-github.md](git-github.md#install-the-fortrabbit-github-app)): connect or install it there, or deploy without git by rsync: [files.md](files.md).
 
 ## Trigger
 

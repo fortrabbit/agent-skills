@@ -6,7 +6,7 @@ Contents: [Rules](#rules) · [Tools](#tools) · [Resolving arguments](#resolving
 
 ## Rules
 
-1. Call `get_you` first. `client: true` cannot create environments, `gitAccountConnected: false` cannot deploy from git. Follow `next` (`{step, instruction, url}`) until its step is `ready`. `optional` lists steps that are not required, such as `add_ssh_key`: check it before SSH or database work.
+1. Call `get_you` first. `client: true` cannot create environments. Deploying from a repo needs the fortrabbit GitHub App on its owner ([git-github.md](git-github.md#install-the-fortrabbit-github-app)). Follow `next` (`{step, instruction, url}`) until its step is `ready`. `optional` lists steps (`{step, done, instruction, url}`) that never block `ready`: `install_git_app` before deploying from a repository ([git-github.md](git-github.md#install-the-fortrabbit-github-app)), `add_ssh_key` before SSH or database work.
 2. Every argument has a `list_*` tool behind it. Public IDs match `^[a-z]{2}-[0-9a-z]{6}$`.
 3. Writes create trial resources or change live ones. Show what you will send, with the monthly price after the trial for creates, and wait for a yes.
 
@@ -16,7 +16,7 @@ Discovery, to resolve values before a write:
 
 | Tool | Arguments | Returns |
 |---|---|---|
-| `get_you` | – | `publicId`, `email`, `name`, `type`, `client`, `gitAccountConnected`, `gitUsername`, `gitInstallationAccounts`, `next`, `optional` |
+| `get_you` | – | `publicId`, `email`, `name`, `type`, `client`, `gitAccountConnected`, `gitAppInstalled`, `gitUsername`, `gitInstallationAccounts`, `next`, `optional` |
 | `list_regions` | – | `identifier` (e.g. `eu-w1a`), `name`, `location`, `recommended` |
 | `list_software_templates` | – | `slug`, `name`, `versions`, `defaultVersion`, `presetGroup` |
 | `list_component_plans` | `regionIdentifier`, `currency` (`EUR`, `USD`) | `components[]`: per component `slug`, `optional`, `autoscales`, and `sizes[]` with `size`, `name`, `description`, `specs`, `priceInCents`. `presets[]`: per preset group `slug`, `softwareTemplates`, and `presets[]` from small to large with `slug`, `name`, `components` (size per slug), `priceInCents`. Without `regionIdentifier` the prices are `null` |

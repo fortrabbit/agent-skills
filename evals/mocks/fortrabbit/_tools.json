@@ -2,7 +2,7 @@
  "tools": [
   {
    "name": "get_you",
-   "description": "Get the account the current token authenticates as, including whether it is a client account (clients cannot create environments), whether a git account is connected, which git installation accounts can be used as the owner part of a repository argument, and the next boarding step the person has to take in the dashboard. During sign-up, show next.instruction and next.url to the person and call get_you again until next.step is ready.",
+   "description": "Get the account the current token authenticates as, including whether GitHub is connected for the GitHub App, whether the GitHub App is installed (gitAppInstalled), which git installation accounts can be used as the owner part of a repository argument, the next boarding step the person has to take in the dashboard, and optional steps. During sign-up, show next.instruction and next.url to the person and call get_you again until next.step is ready. To deploy from a repository, the GitHub App must be installed: while the optional install_git_app step is not done, show its url to the person.",
    "inputSchema": {
     "type": "object",
     "properties": {},
