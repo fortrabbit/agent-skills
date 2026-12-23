@@ -31,7 +31,7 @@ frbit files push web/uploads -e <env> --dry-run
 frbit files push web/uploads -e <env> --confirm <env>
 ```
 
-`--delete` also removes files on the receiving side that the sending side lacks, local ones on a pull: dry run first, show what would be deleted and wait for a yes. Confirm with the person before every push and every `--delete`; both need `--confirm <env>`. Pass `--confirm` only after the yes, since a shell tool has no terminal to type the ID in. Without a shell tool, the person runs the command without `--confirm` and types the ID. On an environment that deploys from git, the push warns that the next deployment overwrites code changes.
+`--delete` also removes files on the receiving side that the sending side lacks, local ones on a pull: dry run first, show what would be deleted and wait for a yes. Confirm with the person before every push and every `--delete`; both need `--confirm <env>`. Pass `--confirm` only after the yes, since a shell tool has no terminal to type the ID in. Without a shell tool, the person runs the command without `--confirm` and types the ID.
 
 No frbit, or a CLI without `files` (`unknown command "files"`): plain rsync, with the IDs filled in:
 

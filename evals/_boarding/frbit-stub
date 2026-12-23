@@ -29,6 +29,7 @@ case "${1:-} ${2:-}" in
     else
       echo "{\"publicId\": \"$app_id\", \"name\": \"$site\", \"region\": \"eu-w1a\", \"trial\": true, \"environments\": [\"$env_id\"]}"
       echo "Cloud domain: https://$domain"
+      if [[ " $* " == *" --deploy "* ]]; then printf '\nDeployment: dp-n1e2w3 (pending)\n  frbit deployments logs dp-n1e2w3 --follow\n'; fi
     fi ;;
   "deployments list" | "deployments get" | "deployments logs") echo "{\"publicId\": \"dp-n1e2w3\", \"environment\": \"$env_id\", \"status\": \"succeeded\"}" ;;
   "environments list" | "environments get") echo "{\"publicId\": \"$env_id\", \"name\": \"production\", \"git\": {\"repository\": \"$repo\", \"branch\": \"main\"}}" ;;
