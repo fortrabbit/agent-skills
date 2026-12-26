@@ -775,7 +775,7 @@
   },
   {
    "name": "create_backup",
-   "description": "Request a manual backup of the files and the database of an accessible environment. The backup is made asynchronously: the result only reports the state of the request (Pending), and the backup shows up in list_backups once it is finished. A backup beyond the number the plan keeps replaces the oldest one. Refused without the backups component, and while the environment is offline or a backup or restore is already running. Restoring a backup overwrites live data and stays in the dashboard; downloading a backup stays with the frbit CLI and the REST API. Neither is available over MCP.",
+   "description": "Request a manual backup of the files and the database of an accessible environment. The backup is made asynchronously: the result only reports the state of the request (Pending), and the backup shows up in list_backups once it is finished. A backup beyond the number the plan keeps replaces the oldest one. Refused without the backups component, and while a backup or restore is already running. Restoring a backup overwrites live data and stays in the dashboard; downloading a backup stays with the frbit CLI and the REST API. Neither is available over MCP.",
    "inputSchema": {
     "type": "object",
     "properties": {
