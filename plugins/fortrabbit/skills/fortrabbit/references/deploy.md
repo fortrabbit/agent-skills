@@ -69,10 +69,10 @@ distribution:
 
 - When the deployed branch has a deploy file, it is the only source for these settings. `get_environment` still shows the values stored in the dashboard, which are not used.
 - A key left out falls back to its default, not to the dashboard: no build commands, no post deploy commands, nothing cached, the repository root, `replace`, nothing excluded. A Laravel file without `php artisan migrate --force` stops migrating; a Statamic, Kirby or Grav file without `excludePatterns` replaces uploads and content on every deployment.
-- Before writing a file, take the exclude patterns, strategy and cached directories from `deployment` in `get_environment` or `frbit environments get <env> --json`; never write a file without them.
+- Before writing a file, take the exclude patterns, strategy and cached directories from `deployment` in `get_environment` or `frbit environments get <env> --json | jq .deployment`; never write a file without them.
 - Changing a setting is a commit and a push; redeploying the same commit does not pick up a change. `update_environment` refuses build and post deploy commands and any `git` or `deployment` change with `deployFile: Deployment settings are managed by the deploy file.` A branch change then happens in the dashboard. Build commands passed to `create_app` are stored but unused when the branch has a file.
 - `apiVersion` is required; unknown keys, empty strings and `.` or `..` in paths make the file invalid. An invalid file fails the deployment before the build, and the code on the environment stays as it was. `get_deployment_logs` then returns a single line that names the file and the problem: the line for a syntax error, the key for a wrong value.
 - Deleting the file and pushing brings back the dashboard settings.
-- Branch, deploy trigger, deploy hook, PHP and Node.js version are not in the deploy file: read them with `frbit environments get <env>`, set them with `frbit environments update <env>` (`--branch`, `--trigger`, `--deploy-hook`, `--php-version`, `--node-version`), or in the dashboard.
+- Branch, deploy trigger, deploy hook, PHP and Node.js version are not in the deploy file: read them with `frbit environments get <env> --json | jq '{git, phpVersion, deployment}'`, set them with `frbit environments update <env>` (`--branch`, `--trigger`, `--deploy-hook`, `--php-version`, `--node-version`), or in the dashboard.
 
 Write a new deploy file only when the person asks for deployment settings in the repo. It is a new feature and its format may still change.

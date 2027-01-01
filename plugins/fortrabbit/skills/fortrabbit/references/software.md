@@ -4,7 +4,7 @@ A new app starts with the settings of a software template: root path, environmen
 
 Templates change. Read the values, don't recall them:
 
-- An existing environment, which can differ from its template: `get_environment` or `frbit environments get <env> --json`.
+- An existing environment, which can differ from its template: `get_environment` or `frbit environments get <env> --json | jq 'del(.environmentVariables)'`.
 - The current template of every software and major version: https://docs.fortrabbit.com/raw/platform/concepts/software-templates.md. Fetch it before naming template values for a new app or writing a deploy file.
 
 ## Detect the software
@@ -45,7 +45,7 @@ A debug switch depends on the software: Laravel and Statamic use `APP_DEBUG`, Cr
   - Scheduler: `frbit jobs create <env> --name scheduler --type cron --interval minute --max-runtime 300 --command "php artisan schedule:run"`
   - Custom schedule: `--interval custom --expression "0 */2 * * *"`; a worker takes no `--interval`, `--expression` or `--max-runtime`. Stop one with `frbit jobs update <job> --inactive`.
 - **Craft CMS**: project config in `config/project/` deploys with git; content and assets do not. Volumes on local disk need [files.md](files.md); the database needs [database.md](database.md).
-- **Statamic, Kirby**: content is flat files. The templates exclude the folders the CMS writes to (such as `content/`, and `users/` for Statamic or `site/accounts/` for Kirby) from deployments, so a deployment neither overwrites nor updates them, unless a deploy file without these `excludePatterns` replaces them ([deploy.md](deploy.md#deploy-file)). Content edited locally reaches the live site with rsync, and the reverse: [files.md](files.md). Statamic watches content files only locally: after a push, `frbit ssh <env> -- php please stache:refresh`. Without a deploy file, read the exclude patterns with `get_environment` or `frbit environments get <env>`.
+- **Statamic, Kirby**: content is flat files. The templates exclude the folders the CMS writes to (such as `content/`, and `users/` for Statamic or `site/accounts/` for Kirby) from deployments, so a deployment neither overwrites nor updates them, unless a deploy file without these `excludePatterns` replaces them ([deploy.md](deploy.md#deploy-file)). Content edited locally reaches the live site with rsync, and the reverse: [files.md](files.md). Statamic watches content files only locally: after a push, `frbit ssh <env> -- php please stache:refresh`. Without a deploy file, read the exclude patterns with `get_environment` or `frbit environments get <env> --json | jq .deployment`.
 - **Statamic Git Automation** (Control Panel edits committed on the environment): not supported on fortrabbit. Don't set `STATAMIC_GIT_ENABLED` or run `git init` on an environment. Pull Control Panel edits down with [files.md](files.md) and commit them locally when the person keeps content in git. Committed content reaches the environment only without the exclude patterns: [git-github.md](git-github.md).
 - **Grav**: the template excludes what Grav writes at runtime: `user/pages`, `user/accounts`, `user/data`, `user/config`, and `images`, `assets`, `cache`, `logs`, `tmp`, `backup`. Plugins and themes are code: install them locally and commit, since a deployment removes what the admin panel installed.
   - The repo holds the whole Grav project, not only `user/`. In `.gitignore`, write `/vendor` with the leading slash: plugins ship their own `vendor/` folders.
@@ -61,7 +61,7 @@ A debug switch depends on the software: Laravel and Statamic use `APP_DEBUG`, Cr
 
 Detect what exists before suggesting anything: `.ddev/config.yaml` (DDEV), `.lando.yml` (Lando), `docker-compose.yml`, `.devcontainer/`, Laravel Herd or Valet. Keep an existing setup.
 
-Without one, propose DDEV and ask before setting it up; another local setup the person prefers is fine too. Match the environment: `frbit environments get <env> --json` shows `phpVersion` and `rootPath`, the folder the web server serves.
+Without one, propose DDEV and ask before setting it up; another local setup the person prefers is fine too. Match the environment: `frbit environments get <env> --json | jq '{phpVersion, rootPath}'`; `rootPath` is the folder the web server serves.
 
 ```shell
 ddev config --project-type=<type> --php-version=<phpVersion> --docroot=<rootPath>
