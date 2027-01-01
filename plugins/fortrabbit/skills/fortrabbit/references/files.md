@@ -17,7 +17,7 @@ Git deploys code. Uploads, images and flat-file content live only on the environ
 | Craft CMS | The local volume paths: `grep -rn "path\|basePath" config/project/fs config/project/volumes 2>/dev/null`, often `web/uploads/`. Volumes on S3 need no sync. |
 | Statamic | `content/`, `users/`, `public/assets/`, `resources/blueprints/`, `resources/fieldsets/`, `resources/forms/`, `storage/forms/`, those that exist. After a push: `frbit ssh <env> -- php please stache:refresh`, or new content does not show. When a static caching strategy is set (`STATAMIC_STATIC_CACHING_STRATEGY`, or a `strategy` other than `null` in `config/statamic/static_caching.php`), also `php please static:clear`. Name both commands when asking for the yes to the push |
 | Kirby | `content/`, `site/accounts/` only when asked, `media/` can be regenerated |
-| Grav | `user/pages/`; on the first setup also `user/config/` and `user/data/`, after that the environment owns them; `user/accounts/` only when asked. Grav 1 only: after a push, `frbit ssh <env> -- php bin/grav clearcache`, or a page older than the newest one on the environment does not show. Name it when asking for the yes to the push |
+| Grav | `user/pages/`; before the first deployment also `user/accounts/`, `user/config/` and `user/data/`, without `*-private.php` ([software.md](software.md#notes-per-software)). After that the environment owns them, push `user/accounts/` only when asked. Grav 1 only: after a push, `frbit ssh <env> -- php bin/grav clearcache`, or a page older than the newest one on the environment does not show. Name it when asking for the yes to the push |
 | WordPress | `wp-content/uploads/` |
 
 ## With the frbit CLI

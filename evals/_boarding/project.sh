@@ -43,6 +43,7 @@ case $cms in
     put user/pages/01.home/default.md $'---\ntitle: Home\n---\nWelcome.'
     put user/config/system.yaml $'pages:\n  theme: acme'
     put user/config/site.yaml 'title: Acme'
+    put user/accounts/ada.yaml $'state: enabled\naccess:\n  api:\n    super: true'
     put user/plugins/admin2/admin2.yaml 'enabled: true'
     put user/themes/acme/templates/default.html.twig '<h1>{{ page.title }}</h1>'
     ;;
