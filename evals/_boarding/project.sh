@@ -2,9 +2,9 @@
 # Scaffold for the boarding cases: a local project of one CMS in the agent's working folder, a git
 # repo with a GitHub remote and no app on fortrabbit yet, and a stub frbit that answers with canned
 # JSON and never reaches fortrabbit.
-# Usage: project.sh <statamic|kirby|craft-cms|laravel>
+# Usage: project.sh <statamic|kirby|grav|craft-cms|laravel>
 set -euo pipefail
-[ "$#" -eq 1 ] || { echo "usage: $0 <statamic|kirby|craft-cms|laravel>" >&2; exit 2; }
+[ "$#" -eq 1 ] || { echo "usage: $0 <statamic|kirby|grav|craft-cms|laravel>" >&2; exit 2; }
 cms=$1
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 
@@ -34,6 +34,17 @@ case $cms in
     put site/templates/default.php '<?php // template'
     put site/accounts/ada/index.php '<?php // account'
     put media/pages/home/thumb.jpg 'binary'
+    ;;
+  grav)
+    put composer.json '{"name": "getgrav/grav", "type": "project", "require": {"php": "^8.3", "getgrav/cache": "^2.0", "twig/twig": "^3.0"}}'
+    put index.php '<?php // Grav'
+    put bin/grav '<?php // Grav console'
+    put system/defines.php "<?php define('GRAV_VERSION', '2.2.49');"
+    put user/pages/01.home/default.md $'---\ntitle: Home\n---\nWelcome.'
+    put user/config/system.yaml $'pages:\n  theme: acme'
+    put user/config/site.yaml 'title: Acme'
+    put user/plugins/admin2/admin2.yaml 'enabled: true'
+    put user/themes/acme/templates/default.html.twig '<h1>{{ page.title }}</h1>'
     ;;
   craft-cms)
     put composer.json '{"name": "acme/craft-site", "require": {"php": "^8.4", "craftcms/cms": "^5.0"}}'

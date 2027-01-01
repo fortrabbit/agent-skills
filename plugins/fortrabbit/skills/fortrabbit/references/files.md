@@ -17,6 +17,7 @@ Git deploys code. Uploads, images and flat-file content live only on the environ
 | Craft CMS | The local volume paths: `grep -rn "path\|basePath" config/project/fs config/project/volumes 2>/dev/null`, often `web/uploads/`. Volumes on S3 need no sync. |
 | Statamic | `content/`, `users/`, `public/assets/`, `resources/blueprints/`, `resources/fieldsets/`, `resources/forms/`, `storage/forms/`, those that exist. After a push: `frbit ssh <env> -- php please stache:refresh`, or new content does not show. When a static caching strategy is set (`STATAMIC_STATIC_CACHING_STRATEGY`, or a `strategy` other than `null` in `config/statamic/static_caching.php`), also `php please static:clear`. Name both commands when asking for the yes to the push |
 | Kirby | `content/`, `site/accounts/` only when asked, `media/` can be regenerated |
+| Grav | `user/pages/`; on the first setup also `user/config/` and `user/data/`, after that the environment owns them; `user/accounts/` only when asked. Grav 1 only: after a push, `frbit ssh <env> -- php bin/grav clearcache`, or a page older than the newest one on the environment does not show. Name it when asking for the yes to the push |
 | WordPress | `wp-content/uploads/` |
 
 ## With the frbit CLI
@@ -55,4 +56,4 @@ rsync -avzn \
 
 Drop `-n` after the person confirms the preview. A full pull is `rsync -avz <env>@ssh.<region>.frbit.app:./ ./` with the same excludes.
 
-An environment that also deploys from git gets the synced code overwritten by the next deployment, except paths in its exclude patterns (the content folders of the Statamic and Kirby templates, for example; with a deploy file, only the patterns in the file count).
+An environment that also deploys from git gets the synced code overwritten by the next deployment, except paths in its exclude patterns (the content folders of the Statamic, Kirby and Grav templates, for example; with a deploy file, only the patterns in the file count).

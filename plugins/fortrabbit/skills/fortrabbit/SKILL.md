@@ -3,7 +3,7 @@ name: fortrabbit
 description: >-
   Handles any request about fortrabbit, the PHP hosting platform: the user's account, apps,
   environments, deployments, domains and environment variables, and deploying, operating and
-  troubleshooting Laravel, Craft CMS, Statamic, Kirby, WordPress, Symfony or plain PHP apps hosted
+  troubleshooting Laravel, Craft CMS, Statamic, Kirby, Grav, WordPress, Symfony or plain PHP apps hosted
   there. Covers finding the environment of the current repo, git push and CLI deployments,
   deployment logs, remote commands over SSH (artisan, craft, wp-cli, composer), database pull and
   push, file sync with rsync, HTTP 500/503/504 diagnosis, moving a site from another host,
@@ -18,7 +18,7 @@ compatibility: >-
   with the fortrabbit MCP server (https://mcp.fortrabbit.com/mcp) and the frbit CLI connected.
   On Windows, rsync needs WSL.
 metadata:
-  version: "2.14.2"
+  version: "2.15.0"
   author: fortrabbit
 ---
 
@@ -97,6 +97,6 @@ Load the one file that fits the request, two at most.
 | Database pull, push, dump, import, connect a client | [database.md](references/database.md) |
 | Sync uploads, assets, content or all files with rsync | [files.md](references/files.md) |
 | Site returns 404, 500, 503, 504, is slow, "is it live?" | [troubleshooting.md](references/troubleshooting.md) |
-| Laravel, Craft CMS, Statamic, Kirby, WordPress specifics, local dev (DDEV) | [software.md](references/software.md) |
+| Laravel, Craft CMS, Statamic, Kirby, Grav, WordPress specifics, local dev (DDEV) | [software.md](references/software.md) |
 
 Docs: `https://docs.fortrabbit.com/llms.txt` lists every page. Fetch a page as Markdown by inserting `/raw` and appending `.md`: `https://docs.fortrabbit.com/raw/platform/deployment/intro.md`.

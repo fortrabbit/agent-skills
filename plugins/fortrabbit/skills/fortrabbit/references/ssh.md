@@ -14,6 +14,7 @@ Show the command first. Ask before anything that changes state: migrations, cach
 |---|---|
 | Laravel, Statamic | `php artisan migrate --force`, `php artisan optimize:clear`, `php artisan queue:failed`, `php artisan statamic:stache:warm`, Statamic only: `php please stache:refresh`, `php please static:clear` (fails when no static caching strategy is set) |
 | Craft CMS | `php craft migrate/all`, `php craft project-config/apply`, `php craft clear-caches/all`, `php craft queue/run` |
+| Grav | `php bin/grav clearcache`, `php bin/gpm list`, `php bin/plugin login new-user -P b` (asks for a password: the person runs it) |
 | WordPress | `wp plugin list`, `wp cache flush`, `wp search-replace` (dry run first: `--dry-run`) |
 | Any PHP | `php --version`, `php -m`, `du -sh ./*`, `composer install --no-dev` |
 
