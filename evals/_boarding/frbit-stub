@@ -11,7 +11,7 @@ case "${1:-} ${2:-}" in
   "auth login") echo '{"status": "signed_in", "next": {"step": "ready"}}' ;;
   "doctor "*) echo '{"checks": [{"name": "Version", "status": "ok"}, {"name": "Sign-in", "status": "ok"}]}' ;;
   "regions list") echo '[{"identifier": "eu-w1a", "name": "EU", "location": "Ireland"}, {"identifier": "us-e1a", "name": "US", "location": "Virginia"}]' ;;
-  "templates list" | "presets list") echo '[{"slug": "laravel", "defaultVersion": "13", "presetGroup": "web-app"}, {"slug": "craft-cms", "defaultVersion": "5", "presetGroup": "lamp"}, {"slug": "statamic", "defaultVersion": "6", "presetGroup": "slim"}, {"slug": "kirby", "defaultVersion": "6", "presetGroup": "slim"}]' ;;
+  "templates list" | "presets list") echo '[{"slug": "laravel", "defaultVersion": "13", "presetGroup": "web-app"}, {"slug": "craft-cms", "defaultVersion": "5", "presetGroup": "lamp"}, {"slug": "statamic", "defaultVersion": "6", "presetGroup": "slim"}, {"slug": "kirby", "defaultVersion": "6", "presetGroup": "slim"}, {"slug": "grav-cms", "defaultVersion": "2", "presetGroup": "slim"}]' ;;
   "component-presets list") echo '[{"slug": "slim-1", "group": "slim", "priceInCents": 250}, {"slug": "web-app-1", "group": "web-app", "priceInCents": 900}, {"slug": "lamp-1", "group": "lamp", "priceInCents": 900}]' ;;
   "git installations")
     if [[ " $* " == *" --json "* ]]; then

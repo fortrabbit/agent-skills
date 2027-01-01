@@ -367,6 +367,10 @@
      },
      "startFirstDeployment": {
       "type": "boolean"
+     },
+     "rootPath": {
+      "type": "string",
+      "description": "Folder of the repository the web server serves. Defaults to the root path of the app software."
      }
     },
     "required": [
@@ -418,6 +422,45 @@
      "softwareVersion": {
       "type": "string",
       "description": "Major software version only, e.g. \"11\". Must be one of the versions the software template of the app supports; call list_software_templates. Omit to leave unchanged."
+     },
+     "deployment": {
+      "type": "object",
+      "description": "Deployment settings that decide which files a deployment keeps and caches. Changes only the keys sent; send null (not []) for a list to clear it. Refused while a deploy file in the repository manages them: get_environment reports deployment.managedByDeployFile.",
+      "properties": {
+       "strategy": {
+        "type": "string",
+        "description": "merge or replace",
+        "enum": [
+         "merge",
+         "replace"
+        ]
+       },
+       "excludePatterns": {
+        "type": "array",
+        "description": "Paths a deployment never touches.",
+        "items": {
+         "type": "string"
+        }
+       },
+       "replacePatterns": {
+        "type": "array",
+        "description": "Paths a deployment always replaces, only with strategy merge.",
+        "items": {
+         "type": "string"
+        }
+       },
+       "cachedDirectories": {
+        "type": "array",
+        "description": "Directories kept between builds.",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "sshAccessEnabled": {
+      "type": "boolean",
+      "description": "Whether people and deploy keys can connect to the environment over SSH and SFTP."
      }
     },
     "required": [
@@ -766,11 +809,13 @@
       "type": "string",
       "description": "Public ID of the environment, e.g. \"en-a1b2c3\". Call list_environments to discover accessible IDs.",
       "pattern": "^([a-z]{2})-[0-9a-z]{6}$"
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page of the list across environments, 30 backups each. Ignored with environmentPublicId.",
+      "minimum": 1
      }
-    },
-    "required": [
-     "environmentPublicId"
-    ]
+    }
    }
   },
   {
@@ -787,6 +832,77 @@
     },
     "required": [
      "environmentPublicId"
+    ]
+   }
+  },
+  {
+   "name": "list_events",
+   "description": "List what changed on the accessible apps, environments, teams, payment methods and people, newest first: the verb (created, changed, deleted, restarted, ...), the target object, old and new values, who issued it and through which channel (dashboard, api, cli, mcp or git; system, autoscaling or backfill for the platform; ehoro for fortrabbit staff), and the AI agent when known. Call it after a change to check what happened. Each event has url, its dashboard page: give it to the person when you report a change. Returns events and olderCursor: pass it as before to get the next older page; null when there are no older events.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "appPublicId": {
+      "type": "string",
+      "description": "Return only the events of this app and its environments, domains and SSH keys.",
+      "pattern": "^([a-z]{2})-[0-9a-z]{6}$"
+     },
+     "environmentPublicId": {
+      "type": "string",
+      "description": "Return only the events of this environment and its domains and SSH keys.",
+      "pattern": "^([a-z]{2})-[0-9a-z]{6}$"
+     },
+     "teamPublicId": {
+      "type": "string",
+      "description": "Return only the events of this team.",
+      "pattern": "^([a-z]{2})-[0-9a-z]{6}$"
+     },
+     "causePublicId": {
+      "type": "string",
+      "description": "Return only the events caused by this event.",
+      "pattern": "^ev-[0-9a-z]{10}$"
+     },
+     "q": {
+      "type": "string",
+      "description": "Search the issuer name, the names of the objects and what changed.",
+      "minLength": 2,
+      "maxLength": 255
+     },
+     "show": {
+      "type": "string",
+      "description": "yours or all. Defaults to yours.",
+      "enum": [
+       "yours",
+       "all"
+      ]
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Maximum number of events, 1 to 100. Defaults to 20.",
+      "minimum": 1,
+      "maximum": 100
+     },
+     "before": {
+      "type": "string",
+      "description": "The olderCursor of the previous page.",
+      "pattern": "^ev-[0-9a-z]{10}$"
+     }
+    }
+   }
+  },
+  {
+   "name": "get_event",
+   "description": "Get one event by its ID, with the same fields as list_events: what changed, old and new values, who issued it, the channel, its cause, facts, and url, its dashboard page to give to the person.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "publicId": {
+      "type": "string",
+      "description": "The event ID, e.g. \"ev-a1b2c3d4e5\".",
+      "pattern": "^ev-[0-9a-z]{10}$"
+     }
+    },
+    "required": [
+     "publicId"
     ]
    }
   }

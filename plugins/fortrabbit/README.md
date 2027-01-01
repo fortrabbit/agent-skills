@@ -1,6 +1,6 @@
 # fortrabbit agent skills
 
-Teaches a coding agent how to work with [fortrabbit](https://www.fortrabbit.com), the managed PHP hosting platform: find the environment of the current repo, deploy, read deployment logs, change environment variables, run remote commands, pull and push the database, sync files and debug HTTP errors. Works with Laravel, Craft CMS, Statamic, Kirby, WordPress, Symfony and plain PHP.
+Teaches a coding agent how to work with [fortrabbit](https://www.fortrabbit.com), the managed PHP hosting platform: find the environment of the current repo, deploy, read deployment logs, change environment variables, run remote commands, pull and push the database, sync files and debug HTTP errors. Works with Laravel, Craft CMS, Statamic, Kirby, Grav, WordPress, Symfony and plain PHP.
 
 The skill is written in the open [Agent Skills](https://agentskills.io) format and works in Claude Code, OpenAI Codex, GitHub Copilot, Cursor and other agents that read `SKILL.md`.
 

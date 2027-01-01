@@ -44,12 +44,13 @@ The MCP tools named here and in the references come from the `fortrabbit` server
 | Account, apps, environments, deployments, domains | `get_you`, `list_*`, `get_*` | `frbit <group> list/get --json` | |
 | Create an app or environment | `create_app`, `create_environment` | `frbit apps create`, `frbit environments create` (first `frbit regions list`, `frbit component-presets list --region R --currency EUR --json` (frbit 1.20.0 and later, else `frbit plans list`), `frbit templates list`, `frbit presets list` before frbit 1.18.0; `--dry-run` shows the price; create only after the user agreed) | |
 | Environment variables | `get_environment`, `update_environment` | `frbit environments variables get/update` | |
-| Branch, build and post-deploy commands | `update_environment` | `frbit environments update` | |
+| Branch, build and post-deploy commands, strategy, exclude patterns | `update_environment` | `frbit environments update` | |
 | PHP version | – | `frbit environments create --php-version`, `frbit environments update <env> --php-version` | dashboard |
 | Deploy | `create_deployment`, or push to the connected branch | `frbit environments deploy <env>` | deploy hook URL |
 | Restart | `restart_environment` | `frbit environments restart <env>` | |
 | Why a deployment failed | `get_deployment`, `get_deployment_logs` | `frbit deployments logs <dp>` (`--follow` while it runs) | |
 | Workers and cron jobs (queue worker, scheduler) | `create_job`, `list_jobs`, `update_job` | `frbit jobs list/create/update <env or job>`, `frbit jobs delete` after a yes | dashboard |
+| What changed, when and by whom | `list_events`, `get_event` | `frbit events list --environment <env>`, `frbit events get <ev>` (frbit 1.32.0 and later) | dashboard, Events |
 | Delete | – | `frbit <group> delete`, after a yes | dashboard |
 | Pull a database | – | `frbit db pull <env> --output /tmp/` | `ssh` + `mysqldump` ([database.md](references/database.md)) |
 | Push a database | – | `frbit db push <file> <env>`, `--confirm <env>` only after a yes | `ssh` + `mysql` ([database.md](references/database.md)) |
@@ -58,6 +59,8 @@ The MCP tools named here and in the references come from the `fortrabbit` server
 | Remote commands | – | – | `ssh`, `mysql` |
 | Runtime logs (PHP, Apache, access, jobs) | `get_environment_logs` | `frbit environments logs <env> --source php --since 1h` | dashboard Logs tab, or log files over SSH |
 | Metrics (usage, errors, response times, memory) | `get_environment_metrics` | `frbit environments metrics <env>`, `--metric <slug> --range 7d` | dashboard metrics tab |
+
+After a change to an app, environment, domain, team or payment method, look up its event and give the person the event's dashboard link (`url`) with the report. A started deployment leaves no event: check it with `get_deployment`.
 
 Most commands in this table need frbit 1.15.0 or later. An unknown command or flag means an older one: the person upgrades it ([access.md](references/access.md)), or use the Other column.
 

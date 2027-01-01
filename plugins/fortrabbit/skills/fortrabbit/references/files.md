@@ -45,15 +45,15 @@ rsync -avzn ./web/uploads/ <env>@ssh.<region>.frbit.app:./web/uploads/
 
 ## Full sync without git
 
-For projects that do not deploy from git, typically WordPress or a quick demo. Pushes the whole project including `vendor/`. Use rsync here: `frbit files` has no excludes.
+For projects that do not deploy from git, typically WordPress or a quick demo. Build first (`composer install --no-dev`, frontend assets), then push the whole project including `vendor/` from its top folder:
 
 ```shell
-rsync -avzn \
-  --exclude='.git/' --exclude='.env' --exclude='.env.*' --exclude='.ddev/' \
-  --exclude='.claude/' --exclude='.agents/' --exclude='node_modules/' --exclude='.DS_Store' \
-  ./ <env>@ssh.<region>.frbit.app:./
+frbit files push -e <env> --exclude node_modules --dry-run
+frbit files push -e <env> --exclude node_modules --confirm <env>
 ```
 
-Drop `-n` after the person confirms the preview. A full pull is `rsync -avz <env>@ssh.<region>.frbit.app:./ ./` with the same excludes.
+Show the dry run and wait for a yes before the second command. `.git`, `.env`, `.ddev` and editor and agent settings stay out on their own. Nothing is built on fortrabbit, there is no deployment history, and visitors can see a mix of old and new files during the push. Then run the post deploy commands of the template over `frbit ssh <env> -- <command>` ([software.md](software.md)) and restart the environment.
+
+Without `frbit`: `rsync -avzn --exclude='.git/' --exclude='.env' --exclude='.env.*' --exclude='.ddev/' --exclude='.claude/' --exclude='node_modules/' ./ <env>@ssh.<region>.frbit.app:./`, and without `-n` after the yes.
 
 An environment that also deploys from git gets the synced code overwritten by the next deployment, except paths in its exclude patterns (the content folders of the Statamic, Kirby and Grav templates, for example; with a deploy file, only the patterns in the file count).
